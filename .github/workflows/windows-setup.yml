@@ -1,0 +1,56 @@
+name: Build Windows setup
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      filename: ${{ steps.setup.outputs.filename }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm test
+      - name: Build versioned installer
+        id: setup
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if ($env:RELEASE_TAG) {
+            python installer/build.py --release-tag $env:RELEASE_TAG
+          } else {
+            python installer/build.py
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-setup
+          path: dist/${{ steps.setup.outputs.filename }}
+          if-no-files-found: error
+
+  attach-to-release:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-setup
+      - name: Attach the installer to the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+          FILE: ${{ needs.build.outputs.filename }}
+        run: gh release upload "$TAG" "$FILE" --repo "$GITHUB_REPOSITORY"

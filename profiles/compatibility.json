@@ -1,0 +1,14 @@
+{
+  "version": "2.9.0",
+  "backendVersion": "1.5.21",
+  "backendSha512": "39731149b54eec4c838e4786edcf3461b33ab686a76485acae328b06f4fadf1c9f95b82c8f7711b7c00b14768e8b411a30ade029e432e89925fce5f1d8720e91",
+  "commit": "021820754b38bd33967f549fa46e3962c493e320",
+  "hashes": {
+    "extensions/agy/package.json": "d3f660a92d9233fb80d8620ab3bf9285edc9db97dfc4eb9833b5964408f49b79",
+    "extensions/agy/vscode/extension.js": "bf65cb4734571652146437e60d556f063e8d532105de81848b6c1631d9c15090",
+    "out/nls.keys.json": "e356c25682f1c0b4e2d77488f7e00e7e83e5b8dbc42e5da236ac5af54abfd1cb",
+    "out/nls.messages.json": "d8841e7c53cee2a8f2185f2d70fd65cd4b1b81167a282bfce3c45eb18499f466",
+    "out/jetskiAgent/main.js": "6b17ddf2eae7eb0c605c44edcdec51a19237d8c574c477cfa3efc47aa0100c30",
+    "out/vs/workbench/workbench.desktop.main.js": "361ed0b756820588f0234a13d68d04b3bff2ea0778aa7e29925c6bb007cada0b"
+  }
+}

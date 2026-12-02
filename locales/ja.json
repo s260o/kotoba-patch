@@ -1,0 +1,639 @@
+{
+  "nls": [
+    {
+      "module": "vs/workbench/contrib/antigravityCascade/browser/antigravityCascade.contribution",
+      "key": "openAgent",
+      "source": "Toggle Agent",
+      "translation": "エージェントの表示を切り替え"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityCustomization/browser/antigravityCustomization.contribution",
+      "key": "createWorkflow",
+      "source": "Create New Workflow",
+      "translation": "新しいワークフローを作成"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityCustomization/browser/antigravityCustomization.contribution",
+      "key": "createGlobalWorkflow",
+      "source": "Create New Global Workflow",
+      "translation": "新しいグローバルワークフローを作成"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityCustomization/browser/antigravityCustomization.contribution",
+      "key": "createRule",
+      "source": "Create New Rule",
+      "translation": "新しいルールを作成"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityOnboarding/browser/welcome",
+      "key": "antigravityWelcome.title",
+      "source": "Welcome to {0}",
+      "translation": "{0} へようこそ"
+    },
+    {
+      "module": "vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome",
+      "key": "watermark.chatWithCode",
+      "source": "Code with Agent",
+      "translation": "エージェントとコードを書く"
+    },
+    {
+      "module": "vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome",
+      "key": "antigravityWelcome.recentWorkspaces",
+      "source": "Workspaces",
+      "translation": "ワークスペース"
+    },
+    {
+      "module": "vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome",
+      "key": "antigravityWelcome.openFolder",
+      "source": "Open Folder",
+      "translation": "フォルダーを開く",
+      "occurrences": 2
+    },
+    {
+      "module": "vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome",
+      "key": "antigravityWelcome.cloneRepository",
+      "source": "Clone Repository",
+      "translation": "リポジトリをクローン"
+    },
+    {
+      "module": "vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome",
+      "key": "antigravityWelcome.generateProject",
+      "source": "Generate Project",
+      "translation": "プロジェクトを生成"
+    },
+    {
+      "module": "vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome",
+      "key": "showAll",
+      "source": "Show More...",
+      "translation": "さらに表示…"
+    },
+    {
+      "module": "vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome",
+      "key": "show more recents",
+      "source": "Show All Recent Folders {0}",
+      "translation": "最近使ったフォルダーをすべて表示 {0}"
+    },
+    {
+      "module": "vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome",
+      "key": "antigravityWelcome.installExtension.cancel",
+      "source": "Cancel",
+      "translation": "キャンセル"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityOnboarding/browser/welcome",
+      "key": "antigravityWelcome.getStarted",
+      "source": "Get Started",
+      "translation": "はじめに"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravitySidePanelFocus/browser/antigravitySidePanelFocus.contribution",
+      "key": "toggleChatFocus",
+      "source": "Open Chat with Agent",
+      "translation": "エージェントとのチャットを開く"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityFeedback/browser/antigravityFeedback.contribution",
+      "key": "openDocs",
+      "source": "Docs",
+      "translation": "ドキュメント"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityFeedback/browser/antigravityFeedback.contribution",
+      "key": "reportIssue",
+      "source": "Report Issue",
+      "translation": "問題を報告"
+    },
+    {
+      "module": "vs/workbench/contrib/preferences/browser/preferences.contribution",
+      "key": "selectSettings",
+      "source": "Select Settings to Open",
+      "translation": "開く設定を選択"
+    },
+    {
+      "module": "vs/workbench/contrib/preferences/browser/preferences.contribution",
+      "key": "editorSettings",
+      "source": "Editor Settings",
+      "translation": "エディター設定"
+    },
+    {
+      "module": "vs/workbench/contrib/preferences/browser/preferences.contribution",
+      "key": "editorSettingsDescription",
+      "source": "General editor, workbench, and feature preferences",
+      "translation": "エディター、ワークベンチ、各機能の設定"
+    },
+    {
+      "module": "vs/workbench/contrib/preferences/browser/preferences.contribution",
+      "key": "antigravitySettings",
+      "source": "Antigravity Settings",
+      "translation": "Antigravity 設定"
+    },
+    {
+      "module": "vs/workbench/contrib/preferences/browser/preferences.contribution",
+      "key": "antigravitySettingsDescription",
+      "source": "Open Antigravity settings panel",
+      "translation": "Antigravity の設定画面を開く"
+    },
+    {
+      "module": "vs/workbench/contrib/preferences/browser/preferencesWidgets",
+      "key": "antigravitySettings",
+      "source": "{0} Settings",
+      "translation": "{0} の設定"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution",
+      "key": "openAntigravitySettings",
+      "source": "Open {0} User Settings",
+      "translation": "{0} のユーザー設定を開く"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettings.contribution",
+      "key": "antigravityTabSettings",
+      "source": "Antigravity Tab Settings",
+      "translation": "Antigravity のタブ設定",
+      "occurrences": 2
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettings.contribution",
+      "key": "antigravityTabSettingsText",
+      "source": "Tab Settings",
+      "translation": "タブ設定"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettings.contribution",
+      "key": "antigravityTabSettingsTooltip",
+      "source": "Open Antigravity Tab Settings",
+      "translation": "Antigravity のタブ設定を開く"
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettingsPanel",
+      "key": "openQuickSettingsPanel",
+      "source": "Quick Settings Panel",
+      "translation": "クイック設定パネル",
+      "occurrences": 2
+    },
+    {
+      "module": "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettingsPanel",
+      "key": "openQuickSettingsPanelDescription",
+      "source": "Open the {0} quick settings panel.",
+      "translation": "{0} のクイック設定パネルを開きます。",
+      "occurrences": 2
+    }
+  ],
+  "extension": [
+    {
+      "offset": 1578126,
+      "field": "label",
+      "source": "$(add) New Conversation",
+      "translation": "$(add) 新しい会話"
+    },
+    {
+      "offset": 1578229,
+      "field": "label",
+      "source": "$(comment) Add Selection to Chat",
+      "translation": "$(comment) 選択範囲をチャットに追加"
+    },
+    {
+      "offset": 1578334,
+      "field": "label",
+      "source": "$(layout-sidebar-left) Focus Panel",
+      "translation": "$(layout-sidebar-left) パネルにフォーカス"
+    },
+    {
+      "offset": 1578438,
+      "field": "label",
+      "source": "Review",
+      "translation": "レビュー"
+    },
+    {
+      "offset": 1578492,
+      "field": "label",
+      "source": "$(check-all) Accept Changes in All Files",
+      "translation": "$(check-all) すべてのファイルの変更を承認"
+    },
+    {
+      "offset": 1578582,
+      "field": "label",
+      "source": "$(close-all) Reject Changes in All Files",
+      "translation": "$(close-all) すべてのファイルの変更を却下"
+    },
+    {
+      "offset": 1578800,
+      "field": "label",
+      "source": "Settings",
+      "translation": "設定"
+    },
+    {
+      "offset": 1578854,
+      "field": "label",
+      "source": "$(gear) Open Settings",
+      "translation": "$(gear) 設定を開く"
+    },
+    {
+      "offset": 1578921,
+      "field": "label",
+      "source": "$(shield) Manage Data Sharing & Telemetry",
+      "translation": "$(shield) データ共有とテレメトリを管理"
+    },
+    {
+      "offset": 1579019,
+      "field": "label",
+      "source": "$(diff) Toggle Inline Diff",
+      "translation": "$(diff) インライン差分の表示を切り替え"
+    },
+    {
+      "offset": 1579095,
+      "field": "label",
+      "source": "Help",
+      "translation": "ヘルプ"
+    },
+    {
+      "offset": 1579155,
+      "field": "label",
+      "source": "$(feedback) Provide Feedback",
+      "translation": "$(feedback) フィードバックを送る"
+    },
+    {
+      "offset": 1579227,
+      "field": "label",
+      "source": "$(book) Open Changelog",
+      "translation": "$(book) 変更履歴を開く"
+    },
+    {
+      "offset": 1579296,
+      "field": "label",
+      "source": "$(law) Show Third Party Notices",
+      "translation": "$(law) サードパーティに関する通知を表示"
+    },
+    {
+      "offset": 1579382,
+      "field": "label",
+      "source": "$(history) Reset Conversation State",
+      "translation": "$(history) 会話の状態をリセット"
+    },
+    {
+      "offset": 1579505,
+      "field": "label",
+      "source": "Account",
+      "translation": "アカウント"
+    },
+    {
+      "offset": 1579590,
+      "field": "label",
+      "source": "$(account) Sign Out",
+      "translation": "$(account) サインアウト"
+    },
+    {
+      "offset": 1579689,
+      "field": "label",
+      "source": "$(sign-in) Sign In",
+      "translation": "$(sign-in) サインイン"
+    },
+    {
+      "offset": 1580383,
+      "field": "placeHolder",
+      "source": "Select an Antigravity action",
+      "translation": "Antigravity の操作を選択"
+    },
+    {
+      "offset": 1576890,
+      "field": "text",
+      "source": "$(sign-in) Antigravity: Sign in",
+      "translation": "$(sign-in) Antigravity にサインイン"
+    },
+    {
+      "offset": 1576932,
+      "field": "tooltip",
+      "source": "Not signed in to Antigravity. Click to sign in.",
+      "translation": "Antigravity にサインインしていません。クリックしてサインインします。"
+    },
+    {
+      "offset": 1575968,
+      "field": "titleSuffix",
+      "source": " Settings",
+      "translation": " 設定"
+    },
+    {
+      "offset": 1580008,
+      "field": "tooltipPrefix",
+      "source": "Antigravity — signed in as ",
+      "translation": "Antigravity にサインイン中："
+    },
+    {
+      "offset": 4483639,
+      "field": "tooltip",
+      "source": "Accept this suggestion block",
+      "translation": "この提案ブロックを承認"
+    },
+    {
+      "offset": 4483802,
+      "field": "tooltip",
+      "source": "Reject this suggestion block",
+      "translation": "この提案ブロックを却下"
+    }
+  ],
+  "manifest": [
+    {
+      "section": "commands",
+      "source": "Show Third Party Notices",
+      "translation": "サードパーティに関する通知を表示"
+    },
+    {
+      "section": "commands",
+      "source": "Open Changelog",
+      "translation": "変更履歴を開く"
+    },
+    {
+      "section": "commands",
+      "source": "Reset Conversation State",
+      "translation": "会話の状態をリセット"
+    },
+    {
+      "section": "commands",
+      "source": "Add Selection to Chat",
+      "translation": "選択範囲をチャットに追加"
+    },
+    {
+      "section": "commands",
+      "source": "Add to Antigravity Chat",
+      "translation": "Antigravity のチャットに追加"
+    },
+    {
+      "section": "commands",
+      "source": "Add Terminal Selection or Output to Chat",
+      "translation": "ターミナルの選択範囲または出力をチャットに追加",
+      "occurrences": 2
+    },
+    {
+      "section": "commands",
+      "source": "New Conversation",
+      "translation": "新しい会話"
+    },
+    {
+      "section": "commands",
+      "source": "Toggle Chat Focus",
+      "translation": "チャットのフォーカスを切り替え"
+    },
+    {
+      "section": "commands",
+      "source": "Focus Panel",
+      "translation": "パネルにフォーカス"
+    },
+    {
+      "section": "commands",
+      "source": "Accept Changes in All Files",
+      "translation": "すべてのファイルの変更を承認"
+    },
+    {
+      "section": "commands",
+      "source": "Reject Changes in All Files",
+      "translation": "すべてのファイルの変更を却下"
+    },
+    {
+      "section": "commands",
+      "source": "Accept Changes in Current File",
+      "translation": "現在のファイルの変更を承認",
+      "occurrences": 2
+    },
+    {
+      "section": "commands",
+      "source": "Reject Changes in Current File",
+      "translation": "現在のファイルの変更を却下",
+      "occurrences": 2
+    },
+    {
+      "section": "commands",
+      "source": "Accept Focused Change",
+      "translation": "フォーカス中の変更を承認"
+    },
+    {
+      "section": "commands",
+      "source": "Reject Focused Change",
+      "translation": "フォーカス中の変更を却下"
+    },
+    {
+      "section": "commands",
+      "source": "Toggle Inline Diff",
+      "translation": "インライン差分の表示を切り替え"
+    },
+    {
+      "section": "commands",
+      "source": "Open Settings",
+      "translation": "設定を開く"
+    },
+    {
+      "section": "commands",
+      "source": "Sign In",
+      "translation": "サインイン"
+    },
+    {
+      "section": "commands",
+      "source": "Sign Out",
+      "translation": "サインアウト"
+    },
+    {
+      "section": "commands",
+      "source": "Show Menu",
+      "translation": "メニューを表示"
+    },
+    {
+      "section": "commands",
+      "source": "Manage Data Sharing & Telemetry",
+      "translation": "データ共有とテレメトリを管理"
+    },
+    {
+      "section": "commands",
+      "source": "Provide Feedback",
+      "translation": "フィードバックを送る"
+    },
+    {
+      "section": "commands",
+      "source": "Add Comment to Chat",
+      "translation": "コメントをチャットに追加"
+    },
+    {
+      "section": "commands",
+      "source": "Edit Comment",
+      "translation": "コメントを編集"
+    },
+    {
+      "section": "commands",
+      "source": "Delete Comment",
+      "translation": "コメントを削除"
+    },
+    {
+      "section": "commands",
+      "source": "Save Comment",
+      "translation": "コメントを保存"
+    },
+    {
+      "section": "commands",
+      "source": "Cancel Edit",
+      "translation": "編集をキャンセル"
+    },
+    {
+      "section": "commands",
+      "source": "Comment for Antigravity",
+      "translation": "Antigravity にコメントを追加"
+    },
+    {
+      "section": "commands",
+      "source": "Find in Conversation",
+      "translation": "会話内を検索"
+    },
+    {
+      "section": "commands",
+      "source": "Undo Inline Diff Change",
+      "translation": "インライン差分の変更を元に戻す"
+    },
+    {
+      "section": "commands",
+      "source": "Redo Inline Diff Change",
+      "translation": "インライン差分の変更をやり直す"
+    },
+    {
+      "section": "commands",
+      "source": "Cancel / Stop Generation",
+      "translation": "生成を停止"
+    },
+    {
+      "section": "commands",
+      "source": "Search / Pick Conversation",
+      "translation": "会話を検索・選択"
+    },
+    {
+      "section": "commands",
+      "source": "Toggle Model Selector",
+      "translation": "モデル選択の表示を切り替え"
+    },
+    {
+      "section": "commands",
+      "source": "Select Previous Conversation",
+      "translation": "前の会話を選択"
+    },
+    {
+      "section": "commands",
+      "source": "Select Next Conversation",
+      "translation": "次の会話を選択"
+    },
+    {
+      "section": "commands",
+      "source": "Accept Completion",
+      "translation": "補完候補を採用"
+    },
+    {
+      "section": "commands",
+      "source": "Escape Completion",
+      "translation": "補完候補を閉じる"
+    },
+    {
+      "section": "commands",
+      "source": "Generate Commit Message",
+      "translation": "コミットメッセージを生成"
+    },
+    {
+      "section": "settings",
+      "source": "Keybinding scheme for Antigravity shortcuts in VS Code.",
+      "translation": "VS Code で使う Antigravity のキーボードショートカットの割り当て方式。"
+    },
+    {
+      "section": "settings",
+      "source": "Port for the Antigravity background server (`agy --hub`). Leave at 0 (recommended) to allocate an ephemeral port automatically. Each VS Code window spawns its own `agy` server, so prefer setting a fixed port in Workspace Settings rather than User Settings; if the configured port is already in use by another window or process, Antigravity automatically falls back to an available ephemeral port.",
+      "translation": "Antigravity のバックグラウンドサーバー（`agy --hub`）が使用するポート。0（推奨）にすると空きポートを自動で割り当てます。VS Code の各ウィンドウが個別の `agy` サーバーを起動するため、固定ポートはワークスペース設定で指定することを推奨します。指定したポートが使用中の場合は、別の空きポートを使用します。"
+    },
+    {
+      "section": "settings",
+      "source": "Timeout in milliseconds to wait for the Antigravity backend language server to start up and pass health checks.",
+      "translation": "Antigravity のバックエンド言語サーバーが起動して正常性確認を完了するまで待つ時間（ミリ秒）。"
+    },
+    {
+      "section": "settings",
+      "source": "Interval in milliseconds between post-startup /healthz liveness probes (minimum 1000; 4x slower when the Antigravity view is hidden or unfocused). After 3 consecutive missed probes the backend is restarted automatically. Set to 0 to disable heartbeat probing.",
+      "translation": "起動後に /healthz で稼働状況を確認する間隔（ミリ秒、最短 1000）。Antigravity ビューが非表示または非アクティブの間は間隔が4倍になります。3回連続で応答がない場合はバックエンドを自動で再起動します。0 にすると定期確認を無効にします。"
+    },
+    {
+      "section": "settings",
+      "source": "Telemetry is now controlled by the **Enable Telemetry** switch in Antigravity Settings → Account ([open](command:antigravity.openTelemetrySettings)). This setting no longer has any effect beyond keeping extension usage metrics off if set to `false`.",
+      "translation": "テレメトリは Antigravity 設定 → アカウントの **テレメトリを有効にする** で管理します（[開く](command:antigravity.openTelemetrySettings)）。この旧設定は、`false` のときに拡張機能の使用状況計測を停止する目的でのみ使用されます。"
+    },
+    {
+      "section": "settings",
+      "source": "Enable inline diff decorations and CodeLenses. When disabled, falls back to opening changes in a side-by-side diff tab.",
+      "translation": "インライン差分の装飾と CodeLens を有効にします。無効にすると変更を左右に並べた差分タブで開きます。"
+    },
+    {
+      "section": "settings",
+      "source": "Auto-accept pending edits in background files when starting a new or queued chat turn (non-cumulative review: only the latest turn's diff is kept on re-edited files). When off, reviews accumulate across turns: all modified files stay open until you accept or reject them, later edits to the same file merge into one cumulative diff, and you are notified when reviews from earlier turns remain open.",
+      "translation": "新規または待機中のチャットターンの開始時に、バックグラウンドのファイルにある保留中の編集を自動承認します。再編集されたファイルには最新ターンの差分だけが残ります。無効にすると承認または却下するまで各ファイルが開いたままになり、同じファイルへの変更は累積差分にまとまります。前のターンのレビューが残っている場合は通知します。"
+    },
+    {
+      "section": "settings",
+      "source": "Automatically open files in the editor when the agent proposes edits.",
+      "translation": "エージェントが編集を提案したファイルを自動でエディターに開きます。"
+    },
+    {
+      "section": "settings",
+      "source": "Enable leaving comments for the agent in editors and Git diff views (via the gutter '+' button, editor context menu, or keybinding).",
+      "translation": "エディターと Git 差分ビューで、行の左端の「+」、コンテキストメニュー、またはショートカットからエージェントにコメントを残せるようにします。"
+    },
+    {
+      "section": "settings",
+      "source": "Path to a PEM-encoded CA certificate file (for example, a corporate TLS inspection root CA) trusted by the Antigravity extension and language server alongside system root certificates.",
+      "translation": "システムのルート証明書に加え、Antigravity 拡張機能と言語サーバーが信頼する PEM 形式の CA 証明書ファイルのパス（例：組織の TLS 検査用ルート CA）。"
+    },
+    {
+      "section": "settings",
+      "source": "Hide business account sign-in.",
+      "translation": "ビジネスアカウントのサインインを非表示にします。"
+    },
+    {
+      "section": "settings",
+      "source": "Default the agent sidebar to no grouping until a grouping is picked.",
+      "translation": "グループ化の方法を選ぶまで、エージェントのサイドバーをグループ化せずに表示します。"
+    },
+    {
+      "section": "settings",
+      "source": "Show the sign-in heading without \"Welcome to\".",
+      "translation": "サインイン画面の見出しから「Welcome to」を省略します。"
+    },
+    {
+      "section": "settings",
+      "source": "Report this host as the Antigravity IDE in agent UI telemetry.",
+      "translation": "エージェント UI のテレメトリで、このホストを Antigravity IDE として報告します。"
+    },
+    {
+      "section": "settings",
+      "source": "Base URL for CLI downloads (used for testing and internal overrides).",
+      "translation": "CLI のダウンロード元のベース URL。テストと内部向けの上書きに使用します。"
+    },
+    {
+      "section": "settings",
+      "source": "Additional command line arguments passed to the language server.",
+      "translation": "言語サーバーに渡す追加のコマンドライン引数。"
+    },
+    {
+      "section": "settings",
+      "source": "The release channel for this extension build",
+      "translation": "この拡張機能ビルドのリリースチャネル。"
+    },
+    {
+      "section": "settings",
+      "source": "Explicit URL for the Antigravity backend language server (e.g. http://127.0.0.1:4242). Overrides automatic port allocation.",
+      "translation": "Antigravity のバックエンド言語サーバーの URL（例：http://127.0.0.1:4242）。指定するとポートの自動割り当てに優先します。"
+    },
+    {
+      "section": "submenus",
+      "source": "More Actions...",
+      "translation": "その他の操作…"
+    },
+    {
+      "section": "editors",
+      "source": "Antigravity Artifact Viewer",
+      "translation": "Antigravity 成果物ビューアー"
+    },
+    {
+      "section": "editors",
+      "source": "Antigravity Settings Viewer",
+      "translation": "Antigravity 設定ビューアー"
+    }
+  ]
+}

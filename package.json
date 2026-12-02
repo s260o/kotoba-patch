@@ -1,0 +1,11 @@
+{
+  "name": "kotoba-patch",
+  "version": "0.1.1",
+  "private": true,
+  "license": "MIT",
+  "description": "A reversible Japanese UI patch for Antigravity IDE on Windows.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "acorn": "8.15.0" }
+}
