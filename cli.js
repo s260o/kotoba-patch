@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import path from 'node:path';
 import fs from 'node:fs';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { detect, hash, readJSON, requireClosed, checkPatchTargets, japanesePack } from './src/install.js';
+import { detect, hash, readJSON, requireClosed, checkPatchTargets, japanesePack, loadProfile, loadDictionary } from './src/install.js';
 import { analyze } from './src/translate.js';
 import { checkPatchPlan, snapshot, transact, withLock, writeJSON } from './src/storage.js';
 
@@ -18,7 +19,8 @@ function main() {
   if (values.help || !positionals.length) {
     console.log('Kotoba Patch | Japanese UI for Antigravity IDE\n' +
       'Usage: node cli.js <' + commands.join('|') + '> [--install-dir <folder>]\n' +
-      'Preview changes with: node cli.js patch --dry-run');
+      'Preview changes with: node cli.js patch --dry-run' +
+      (process.platform === 'darwin' ? '\nStart the Japanese preview with: node macos.mjs launch' : ''));
     return;
   }
   const [command] = positionals;
@@ -27,18 +29,25 @@ function main() {
   }
   const install = detect(values['install-dir']);
   if (command === 'detect') return print(install);
-  const profile = readJSON(path.join(root, 'profiles', 'compatibility.json'));
+  const mac = process.platform === 'darwin';
+  const writing = command === 'restore' || (command === 'patch' && !values['dry-run']);
+  if (mac && writing) throw new Error('Run node macos.mjs launch for the Japanese preview. Launch the IDE normally for your usual profile.');
+  const profile = loadProfile();
   const local = process.env.LOCALAPPDATA;
-  if (!local) throw new Error('LOCALAPPDATA is required for per-installation backups.');
-  const dir = path.join(local, 'KotobaPatch', hash(install.root.toLowerCase()), profile.commit);
+  if (!mac && !local) throw new Error('LOCALAPPDATA is required for per-installation backups.');
+  const dir = mac ? null : path.join(local, 'KotobaPatch', hash(install.root.toLowerCase()), profile.commit);
   const reports = path.join(root, 'reports');
   const report = (name, value) => writeJSON(path.join(reports, name + '.json'), value);
 
   function run() {
     const state = snapshot(install, profile, dir);
-    const pack = japanesePack(path.join(process.env.APPDATA, 'Antigravity IDE'), install.commit);
-    if (command === 'status') return print({ ...state.status, japanesePackRegistered: !!pack, backupDirectory: dir });
-    const writing = command === 'restore' || (command === 'patch' && !values['dry-run']);
+    const userData = mac ? path.join(os.homedir(), 'Library/Application Support') : process.env.APPDATA;
+    const pack = japanesePack(path.join(userData, 'Antigravity IDE'), install.commit);
+    if (command === 'status') {
+      if (mac) return print({ ...state.status, defaultProfileJapanesePackRegistered: !!pack,
+        previewJapanesePackRegistered: !!japanesePack(path.join(root, '.kotoba/macos/user-data'), install.commit) });
+      return print({ ...state.status, japanesePackRegistered: !!pack, backupDirectory: dir });
+    }
     if (writing) requireClosed();
     if (!['scan', 'diff'].includes(command)) state.checkBuild();
     if (command === 'restore') {
@@ -48,7 +57,7 @@ function main() {
     }
     const scanOnly = command === 'scan' || command === 'diff';
     if (!scanOnly) checkPatchTargets(install.app);
-    const dictionary = readJSON(path.join(root, 'locales', 'ja.json'));
+    const dictionary = loadDictionary();
     const result = analyze(state.read, dictionary, { scanOnly });
     const summary = { version: install.version, candidates: result.candidates.length,
       matched: result.translated.length, untranslated: result.untranslated.length, failures: result.failures.length };
@@ -59,7 +68,8 @@ function main() {
     if (!scanOnly && result.failures.length) throw new Error('Dictionary validation failed. See reports/patch-report.json.');
     if (values['dry-run']) {
       const { alreadyApplied } = checkPatchPlan(state.status, result);
-      summary.filesToWrite = alreadyApplied ? [] : [...result.changes.keys()];
+      if (mac) summary.previewSourceFiles = [...result.changes.keys()];
+      else summary.filesToWrite = alreadyApplied ? [] : [...result.changes.keys()];
     }
     if (writing) {
       const { alreadyApplied } = checkPatchPlan(state.status, result);
@@ -69,7 +79,7 @@ function main() {
     }
     print({ ...summary, reports });
   }
-  if (command === 'restore' || (command === 'patch' && !values['dry-run'])) return withLock(dir, run);
+  if (writing) return withLock(dir, run);
   return run();
 }
 try { main(); }

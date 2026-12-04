@@ -1,0 +1,21 @@
+{
+  "version": "2.9.0",
+  "commit": "021820754b38bd33967f549fa46e3962c493e320",
+  "backendUi": {
+    "version": "1.5.23",
+    "offset": 202559219,
+    "length": 6487419,
+    "sha256": "9301a5ea252584d9bfa5ec18e30a2670a4a5f2dcffbad2f4a63d7900a364f582",
+    "executableSha512": "3ab28b88ad287f896935bcdc16b0a8a9241a1df47b03f10aa1d1c641319d064525ad31a1b5a4b2a9e1c3fe7a46ca377941abe6489978cfe0895943e51f778009",
+    "localHeader": 150641,
+    "centralHeader": 6443189
+  },
+  "hashes": {
+    "extensions/agy/package.json": "d3f660a92d9233fb80d8620ab3bf9285edc9db97dfc4eb9833b5964408f49b79",
+    "extensions/agy/vscode/extension.js": "8f43550cf75d7e0bc30046bcc70a2c06cbf6834a004d6620858ba5d262cc5d44",
+    "out/nls.keys.json": "e356c25682f1c0b4e2d77488f7e00e7e83e5b8dbc42e5da236ac5af54abfd1cb",
+    "out/nls.messages.json": "d8841e7c53cee2a8f2185f2d70fd65cd4b1b81167a282bfce3c45eb18499f466",
+    "out/jetskiAgent/main.js": "6b17ddf2eae7eb0c605c44edcdec51a19237d8c574c477cfa3efc47aa0100c30",
+    "out/vs/workbench/workbench.desktop.main.js": "361ed0b756820588f0234a13d68d04b3bff2ea0778aa7e29925c6bb007cada0b"
+  }
+}

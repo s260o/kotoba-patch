@@ -32,3 +32,25 @@ test('reviewed backend localizes navigation labels, greetings, and rendered serv
     assert.ok(used.has('You can upgrade to a Google AI Ultra plan to receive higher rate limits.'));
     for (const greeting of Object.keys(dictionary.greetings)) assert.ok(used.has(greeting));
   });
+
+test('Mac agy 1.5.23 settings retain screen IDs and named greetings retain the account name',
+  { skip: !process.env.KOTOBA_TEST_MAC_BACKEND }, () => {
+    const profile = JSON.parse(readFileSync(new URL('../profiles/macos-arm64.json', import.meta.url))).backendUi;
+    const fd = openSync(process.env.KOTOBA_TEST_MAC_BACKEND, 'r');
+    const archive = Buffer.alloc(profile.length);
+    try {
+      assert.equal(readSync(fd, archive, 0, archive.length, profile.offset), archive.length);
+    } finally {
+      closeSync(fd);
+    }
+    const header = profile.localHeader;
+    const payload = header + 30 + archive.readUInt16LE(header + 26) + archive.readUInt16LE(header + 28);
+    const source = inflateRawSync(archive.subarray(payload, payload + archive.readUInt32LE(header + 18)));
+    const { output, used } = localize(source.toString('utf8'), dictionary);
+    assert.ok(output.includes('screen:"General",label:"一般"'));
+    assert.ok(output.includes('screen:"Appearance",label:"外観"'));
+    assert.ok(output.includes('case "Appearance":return'));
+    assert.ok(output.includes('allow:"許可",ask:"確認する",deny:"拒否"'));
+    assert.ok(output.includes('named:a=>`おかえりなさい、${a} さん。どこから再開しましょうか？`'));
+    for (const greeting of Object.keys(dictionary.greetings)) assert.ok(used.has(greeting));
+  });

@@ -182,150 +182,175 @@
   "extension": [
     {
       "offset": 1578126,
+      "macOffset": 1554250,
       "field": "label",
       "source": "$(add) New Conversation",
       "translation": "$(add) 新しい会話"
     },
     {
       "offset": 1578229,
+      "macOffset": 1554353,
       "field": "label",
       "source": "$(comment) Add Selection to Chat",
       "translation": "$(comment) 選択範囲をチャットに追加"
     },
     {
       "offset": 1578334,
+      "macOffset": 1554458,
       "field": "label",
       "source": "$(layout-sidebar-left) Focus Panel",
       "translation": "$(layout-sidebar-left) パネルにフォーカス"
     },
     {
       "offset": 1578438,
+      "macOffset": 1554562,
       "field": "label",
       "source": "Review",
       "translation": "レビュー"
     },
     {
       "offset": 1578492,
+      "macOffset": 1554615,
       "field": "label",
       "source": "$(check-all) Accept Changes in All Files",
       "translation": "$(check-all) すべてのファイルの変更を承認"
     },
     {
       "offset": 1578582,
+      "macOffset": 1554705,
       "field": "label",
       "source": "$(close-all) Reject Changes in All Files",
       "translation": "$(close-all) すべてのファイルの変更を却下"
     },
     {
       "offset": 1578800,
+      "macOffset": 1554923,
       "field": "label",
       "source": "Settings",
       "translation": "設定"
     },
     {
       "offset": 1578854,
+      "macOffset": 1554977,
       "field": "label",
       "source": "$(gear) Open Settings",
       "translation": "$(gear) 設定を開く"
     },
     {
       "offset": 1578921,
+      "macOffset": 1555044,
       "field": "label",
       "source": "$(shield) Manage Data Sharing & Telemetry",
       "translation": "$(shield) データ共有とテレメトリを管理"
     },
     {
       "offset": 1579019,
+      "macOffset": 1555141,
       "field": "label",
       "source": "$(diff) Toggle Inline Diff",
       "translation": "$(diff) インライン差分の表示を切り替え"
     },
     {
       "offset": 1579095,
+      "macOffset": 1555217,
       "field": "label",
       "source": "Help",
       "translation": "ヘルプ"
     },
     {
       "offset": 1579155,
+      "macOffset": 1555277,
       "field": "label",
       "source": "$(feedback) Provide Feedback",
       "translation": "$(feedback) フィードバックを送る"
     },
     {
       "offset": 1579227,
+      "macOffset": 1555349,
       "field": "label",
       "source": "$(book) Open Changelog",
       "translation": "$(book) 変更履歴を開く"
     },
     {
       "offset": 1579296,
+      "macOffset": 1555418,
       "field": "label",
       "source": "$(law) Show Third Party Notices",
       "translation": "$(law) サードパーティに関する通知を表示"
     },
     {
       "offset": 1579382,
+      "macOffset": 1555504,
       "field": "label",
       "source": "$(history) Reset Conversation State",
       "translation": "$(history) 会話の状態をリセット"
     },
     {
       "offset": 1579505,
+      "macOffset": 1555627,
       "field": "label",
       "source": "Account",
       "translation": "アカウント"
     },
     {
       "offset": 1579590,
+      "macOffset": 1555711,
       "field": "label",
       "source": "$(account) Sign Out",
       "translation": "$(account) サインアウト"
     },
     {
       "offset": 1579689,
+      "macOffset": 1555810,
       "field": "label",
       "source": "$(sign-in) Sign In",
       "translation": "$(sign-in) サインイン"
     },
     {
       "offset": 1580383,
+      "macOffset": 1556502,
       "field": "placeHolder",
       "source": "Select an Antigravity action",
       "translation": "Antigravity の操作を選択"
     },
     {
       "offset": 1576890,
+      "macOffset": 1553017,
       "field": "text",
       "source": "$(sign-in) Antigravity: Sign in",
       "translation": "$(sign-in) Antigravity にサインイン"
     },
     {
       "offset": 1576932,
+      "macOffset": 1553059,
       "field": "tooltip",
       "source": "Not signed in to Antigravity. Click to sign in.",
       "translation": "Antigravity にサインインしていません。クリックしてサインインします。"
     },
     {
       "offset": 1575968,
+      "macOffset": 1552097,
       "field": "titleSuffix",
       "source": " Settings",
       "translation": " 設定"
     },
     {
       "offset": 1580008,
+      "macOffset": 1556128,
       "field": "tooltipPrefix",
       "source": "Antigravity — signed in as ",
       "translation": "Antigravity にサインイン中："
     },
     {
       "offset": 4483639,
+      "macOffset": 4455410,
       "field": "tooltip",
       "source": "Accept this suggestion block",
       "translation": "この提案ブロックを承認"
     },
     {
       "offset": 4483802,
+      "macOffset": 4455572,
       "field": "tooltip",
       "source": "Reject this suggestion block",
       "translation": "この提案ブロックを却下"

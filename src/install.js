@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
@@ -33,20 +34,37 @@ export function japanesePack(userData, commit) {
 }
 
 export function detect(directory) {
-  const roots = directory ? [directory] : [
+  const mac = process.platform === 'darwin';
+  const roots = directory ? [directory] : mac ? [
+    '/Applications/Antigravity IDE.app', path.join(os.homedir(), 'Applications', 'Antigravity IDE.app')
+  ] : [
     process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs'),
     process.env.ProgramFiles, process.env['ProgramFiles(x86)']
   ].filter(Boolean).map(base => path.join(base, 'Antigravity IDE'));
   for (const candidate of roots) {
-    if (!fs.existsSync(path.join(candidate, 'Antigravity IDE.exe'))) continue;
+    if (!fs.existsSync(path.join(candidate, mac ? 'Contents/MacOS/Electron' : 'Antigravity IDE.exe'))) continue;
     const root = fs.realpathSync(candidate);
-    const app = path.join(root, 'resources', 'app');
+    const app = path.join(root, mac ? 'Contents/Resources/app' : 'resources/app');
     const product = readJSON(path.join(app, 'product.json'));
     if (product.applicationName !== 'antigravity-ide') continue;
     return { root, app, version: product.ideVersion, commit: product.commit,
       editorVersion: readJSON(path.join(app, 'package.json')).version };
   }
-  throw new Error('Antigravity IDE installation not found. Pass --install-dir with the folder containing Antigravity IDE.exe.');
+  throw new Error('Antigravity IDE installation not found. Pass --install-dir with ' +
+    (mac ? 'the Antigravity IDE.app bundle.' : 'the folder containing Antigravity IDE.exe.'));
+}
+
+export function loadProfile() {
+  const file = process.platform === 'darwin' ? 'macos-arm64.json' : 'compatibility.json';
+  return readJSON(new URL('../profiles/' + file, import.meta.url));
+}
+
+export function loadDictionary() {
+  const dictionary = readJSON(new URL('../locales/ja.json', import.meta.url));
+  if (process.platform === 'darwin') {
+    for (const entry of dictionary.extension) entry.offset = entry.macOffset;
+  }
+  return dictionary;
 }
 
 export function requireClosed() {

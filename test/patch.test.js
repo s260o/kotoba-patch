@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { bundles, extension, extensionManifest, keys, messages, files, hash, detect, readJSON, japanesePack } from '../src/install.js';
+import { bundles, extension, extensionManifest, keys, messages, files, hash, detect, readJSON, japanesePack, loadProfile, loadDictionary } from '../src/install.js';
 import { analyze } from '../src/translate.js';
 import { snapshot, transact, withLock } from '../src/storage.js';
 
@@ -176,14 +176,15 @@ test('menu edits affect only reviewed label properties and preserve command IDs 
 
 test('reviewed IDE build round trip on disposable copies', { skip: !process.env.KOTOBA_TEST_INSTALL }, t => {
   const source = detect(process.env.KOTOBA_TEST_INSTALL);
-  const profile = readJSON(new URL('../profiles/compatibility.json', import.meta.url));
+  const profile = loadProfile();
   assert.equal(source.version, profile.version);
   assert.equal(source.commit, profile.commit);
-  const saved = path.join(process.env.LOCALAPPDATA, 'KotobaPatch', hash(source.root.toLowerCase()), profile.commit);
+  const saved = process.platform === 'darwin' ? null :
+    path.join(process.env.LOCALAPPDATA, 'KotobaPatch', hash(source.root.toLowerCase()), profile.commit);
   const installed = snapshot(source, profile, saved);
   installed.checkBuild();
   const inputs = Object.fromEntries(files.map(f => [f, installed.read(f)]));
-  const dict = readJSON(new URL('../locales/ja.json', import.meta.url));
+  const dict = loadDictionary();
   const env = setup(t, inputs, dict, profile);
   fs.writeFileSync(path.join(env.app, 'product.json'), JSON.stringify({
     checksums: readJSON(path.join(source.app, 'product.json')).checksums

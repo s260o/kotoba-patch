@@ -35,8 +35,8 @@ export function verified(file, digest) {
 }
 
 export function snapshot(install, profile, dir) {
-  const receipt = path.join(dir, 'manifest.json');
-  const manifest = fs.existsSync(receipt) ? readJSON(receipt) : null;
+  const receipt = dir ? path.join(dir, 'manifest.json') : null;
+  const manifest = receipt && fs.existsSync(receipt) ? readJSON(receipt) : null;
   const status = inspect(install, profile, manifest);
   function checkBuild() {
     if (!status.supported || status.files.some(f => !['original', 'patched'].includes(f.state))) {

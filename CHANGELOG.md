@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Added an Apple silicon DMG for Antigravity IDE 2.9.0 and agy 1.5.23, with a Japanese launcher, build checks, localized settings and six chat greetings. The Mac app is ad-hoc signed and not notarized.
+- Published separate Mac and Windows downloads. Windows x64 continues to support IDE 2.9.0 and agy 1.5.21.
+
 ## 0.1.1
 
 Supports Antigravity IDE 2.9.0 with backend 1.5.21 on Windows x64.

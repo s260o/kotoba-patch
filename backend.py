@@ -1,4 +1,4 @@
-"""Localize the embedded UI in the reviewed Windows agy backend."""
+"""Localize the embedded UI of reviewed Antigravity backends."""
 import argparse
 from contextlib import contextmanager
 import ctypes
@@ -15,7 +15,8 @@ import tempfile
 import zipfile
 import zlib
 
-ROOT = Path(__file__).resolve().parent
+ROOT = (Path(sys.executable).resolve().parents[1] / "Resources/patch"
+        if getattr(sys, "frozen", False) else Path(__file__).resolve().parent)
 PROFILE = json.loads((ROOT / "profiles/compatibility.json").read_text(encoding="utf-8"))
 ORIGINAL = PROFILE["backendSha512"]
 ZIP_START = 217657294
@@ -26,7 +27,10 @@ CENTRAL_HEADER = 223956338 - ZIP_START
 
 def digest(path):
     with path.open("rb") as file:
-        return hashlib.file_digest(file, "sha512").hexdigest()
+        checksum = hashlib.sha512()
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            checksum.update(chunk)
+        return checksum.hexdigest()
 
 
 def read_archive(path):
@@ -35,10 +39,10 @@ def read_archive(path):
         return file.read(ZIP_LENGTH)
 
 
-def translate_archive(original, node="node"):
+def translate_archive(original, node="node", local_header=LOCAL_HEADER, central_header=CENTRAL_HEADER):
     with zipfile.ZipFile(io.BytesIO(original)) as source:
         info = source.getinfo("main.js")
-        if info.header_offset != LOCAL_HEADER or info.compress_type != zipfile.ZIP_DEFLATED:
+        if info.header_offset != local_header or info.compress_type != zipfile.ZIP_DEFLATED:
             raise ValueError("Unsupported main.js entry")
         result = subprocess.run(
             [node, str(ROOT / "src/backend-ui.mjs")], input=source.read(info),
@@ -53,13 +57,13 @@ def translate_archive(original, node="node"):
         if len(payload) > info.compress_size:
             raise ValueError("The translated resource exceeds the available space")
         edited = bytearray(original)
-        name_length, extra_length = struct.unpack_from("<HH", original, LOCAL_HEADER + 26)
-        start = LOCAL_HEADER + 30 + name_length + extra_length
-        if original[CENTRAL_HEADER:CENTRAL_HEADER + 4] != b"PK\x01\x02" or original[CENTRAL_HEADER + 46:CENTRAL_HEADER + 53] != b"main.js":
+        name_length, extra_length = struct.unpack_from("<HH", original, local_header + 26)
+        start = local_header + 30 + name_length + extra_length
+        if original[central_header:central_header + 4] != b"PK\x01\x02" or original[central_header + 46:central_header + 53] != b"main.js":
             raise ValueError("Unexpected ZIP directory")
         edited[start:start + info.compress_size] = payload.ljust(info.compress_size, b"\x00")
         fields = (zlib.crc32(translated), len(payload), len(translated))
-        for offset in (LOCAL_HEADER + 14, CENTRAL_HEADER + 16):
+        for offset in (local_header + 14, central_header + 16):
             struct.pack_into("<III", edited, offset, *fields)
         with zipfile.ZipFile(io.BytesIO(edited)) as check:
             if check.namelist() != source.namelist():
@@ -122,8 +126,48 @@ def install(staged, target, expected):
         os.replace(staged, target)
 
 
+def localize_macos_copy(original, destination, node):
+    profile = json.loads((ROOT / "profiles/macos-arm64.json").read_text())["backendUi"]
+    shutil.copyfile(original, destination)
+    if digest(destination) != profile["executableSha512"]:
+        raise ValueError("Unsupported Mac backend. Expected agy " + profile["version"])
+    with destination.open("r+b") as staged:
+        staged.seek(profile["offset"])
+        archive = staged.read(profile["length"])
+        if hashlib.sha256(archive).hexdigest() != profile["sha256"]:
+            raise ValueError("Unexpected embedded Mac UI archive")
+        localized = translate_archive(archive, node, profile["localHeader"], profile["centralHeader"])
+        staged.seek(profile["offset"])
+        staged.write(localized)
+    destination.chmod(0o755)
+    subprocess.run(["/usr/bin/codesign", "--force", "--sign", "-", "--identifier", "dev.kotoba.preview.agy",
+                    "--options", "runtime", "--timestamp=none", str(destination)], check=True)
+    subprocess.run(["/usr/bin/codesign", "--verify", "--strict", str(destination)], check=True)
+    with destination.open("rb") as staged:
+        staged.seek(profile["offset"])
+        if staged.read(profile["length"]) != localized:
+            raise ValueError("Signed preview has unexpected UI contents")
+    return {"original": profile["executableSha512"], "localized": digest(destination)}
+
+
+def build_macos_preview(original, destination, node):
+    if destination.exists():
+        raise FileExistsError(f"Preview destination already exists: {destination}")
+    with temporary(destination.parent) as staged:
+        receipt = localize_macos_copy(original, staged, node)
+        # Publish only the verified image. A concurrently created destination wins.
+        os.link(staged, destination)
+    print(json.dumps(receipt))
+
+
 def run(args):
-    target = args.executable.resolve(strict=True)
+    if args.command == "build-macos-preview":
+        if sys.platform != "darwin" or not args.output or not args.executable:
+            raise ValueError("build-macos-preview requires macOS, --executable and a new --output path")
+        return build_macos_preview(args.executable, args.output, args.node)
+    if args.output:
+        raise ValueError("--output is only for build-macos-preview")
+    target = (args.executable or Path.home() / ".gemini/bin/agy.exe").resolve(strict=True)
     identity = hashlib.sha256(os.path.normcase(str(target)).encode()).hexdigest()[:16]
     directory = args.backup_dir or Path(os.environ["LOCALAPPDATA"]) / "KotobaPatch" / ("backend-" + PROFILE["backendVersion"]) / identity
     backup = directory / "agy.exe.original"
@@ -184,8 +228,9 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["status", "preview", "apply", "restore"])
-    parser.add_argument("--executable", type=Path, default=Path.home() / ".gemini/bin/agy.exe")
+    parser.add_argument("command", choices=["status", "preview", "apply", "restore", "build-macos-preview"])
+    parser.add_argument("--executable", type=Path)
+    parser.add_argument("--output", type=Path, help="Destination for a new Mac preview executable")
     parser.add_argument("--backup-dir", type=Path)
     parser.add_argument("--node", default="node", help="Node-compatible executable for the UI translator")
     try:
