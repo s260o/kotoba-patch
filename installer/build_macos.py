@@ -22,7 +22,7 @@ def build():
         raise SystemExit("Build on an Apple silicon Mac.")
     version = json.loads((ROOT / "package.json").read_text())["version"]
     profile = json.loads((ROOT / "profiles/macos-arm64.json").read_text())
-    name = f'KotobaPatch-v{version}-IDE-{profile["version"]}-Backend-{profile["backendUi"]["version"]}-macOS-arm64.dmg'
+    name = f'KotobaPatch-v{version}-Setup-IDE-{profile["version"]}-Backend-{profile["backendUi"]["version"]}-macOS-arm64.dmg'
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="kotoba-build-") as temp:

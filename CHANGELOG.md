@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Mac 版 DMG のファイル名とリリースでの表示を Windows 版と同じ命名規則に統一しました。
+- README を日本語に統一し、Mac 版のアンインストール手順を追加しました。
+
 ## 0.2.0
 
 - Added an Apple silicon DMG for Antigravity IDE 2.9.0 and agy 1.5.23, with a Japanese launcher, build checks, localized settings and six chat greetings. The Mac app is ad-hoc signed and not notarized.
